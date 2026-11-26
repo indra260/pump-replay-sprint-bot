@@ -151,12 +151,25 @@ export interface Params {
 // region positive: mean +0.056 SOL, worst key +0.051, max drawdown 2.2%,
 // 65 round trips over 42 coins on the dev window — where the kit's three
 // pilots land at roughly -0.5, -4 and -9.4 SOL with the same engine.
+//
+// Second tuning round (same dev window, same four failed-tx keys): the exits
+// were doing most of the remaining work, so they got tighter — scratch at 20
+// slots instead of 50 (a position that never arms the trailing stop and is
+// still flat after 20 slots is cut; 15-25 slots is a smooth plateau, while
+// 10 slots collapses the result, so 20 is the centre, not an edge), the
+// trailing stop tightened to 0.10, and a hard take-profit at 2x cost banks
+// the runners instead of trailing them back down. Entries got stricter too:
+// minBuyers 18 distinct wallets (12 -> 15 -> 18 rose steadily, and the
+// centre of the 15-24 positive region was taken rather than the 24 peak,
+// because 27 buyers flips the result negative — a cliff, not a plateau)
+// with minNetSol 3.0. Net effect on the dev window: mean +0.19 SOL, worst
+// key +0.19, max drawdown 0.9%, 41 round trips over 28 coins.
 export const DEFAULT_PARAMS: Params = {
   window: 75,
-  minNetSol: 4.0,
+  minNetSol: 3.0,
   minNetFrac: 0.05,
   minBuys: 7,
-  minBuyers: 12,
+  minBuyers: 18,
   recentSlots: 25,
   minRecentNet: 0,
   minPriceUp: 0.06,
@@ -175,14 +188,14 @@ export const DEFAULT_PARAMS: Params = {
   minBuySol: 0.01,
   buySlipBps: 1500,
   stopLoss: 0.18,
-  trail: 0.15,
+  trail: 0.1,
   trailArm: 0.25,
-  hardTp: 3.0,
+  hardTp: 2.0,
   fadeWindow: 30,
   fadeNetSol: 1.5,
   fadeMaxUp: 0.05,
   stallSlots: 120,
-  scratchSlots: 50,
+  scratchSlots: 20,
   scratchUp: 0.02,
   maxHold: 1500,
   cooldown: 200,

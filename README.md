@@ -10,12 +10,12 @@ An entry for [Pump.fun Replay Sprint — Paper Bot, Real Ranking](https://make.f
 
 Most new curves die; a small minority run to completion. Staircase trades rarely and defensively:
 
-- **Entries** only on mature curves (at least 900 slots old, 10–65 SOL of real reserves) whose last 75 slots prove broad, live demand: at least 7 buys from at least 12 distinct wallets, net inflow of at least 4 SOL and 5% of reserves, no wallet over 55% of the buy flow, price within 1% of the window high and up 6–150% over the window.
+- **Entries** only on mature curves (at least 900 slots old, 10–65 SOL of real reserves) whose last 75 slots prove broad, live demand: at least 7 buys from at least 18 distinct wallets, net inflow of at least 3 SOL and 5% of reserves, no wallet over 55% of the buy flow, price within 1% of the window high and up 6–150% over the window.
 - **Sizing** is a staircase: a 0.07 SOL first step, then one 0.15 SOL add only into confirmed strength (price stepped up, position up at least 10% on cost, flow still positive) — per-coin stake capped at 0.25 SOL, total exposure at 1.8 SOL, always inside the harness cap of 1% of a curve's real reserves per batch.
-- **Exits** are fast and hard: an 18% stop loss, a scratch exit that cuts a position which never got going within 50 slots, a trailing stop of 15% armed at +25%, a 3x take-profit, flow-fade, stall and 1500-slot time exits.
-- **Guardrails** are engineered, not hoped for: paced 0.012 SOL probe round trips on the most liquid, calmest curves keep the run above 20 counted coins (target 24), and an equity kill switch stops new entries at 20% drawdown and probes at 30% — the dev-window max drawdown is about 2%.
+- **Exits** are fast and hard: an 18% stop loss, a scratch exit that cuts a position which never got going within 20 slots, a trailing stop of 10% armed at +25%, a 2x take-profit, flow-fade, stall and 1500-slot time exits.
+- **Guardrails** are engineered, not hoped for: paced 0.012 SOL probe round trips on the most liquid, calmest curves keep the run above 20 counted coins (target 24), and an equity kill switch stops new entries at 20% drawdown and probes at 30% — the dev-window max drawdown is about 1%.
 
-On the kit's dev window the bot scores **+0.058 SOL net PnL** with **2.1% max drawdown**, 64 round trips over 41 counted coins (grade-local, two executions byte-identical) — where the kit's own pilot strategies land deep negative on the same engine.
+On the kit's dev window the bot scores **+0.184 SOL net PnL** with **0.9% max drawdown**, 41 round trips over 28 counted coins (grade-local, two executions byte-identical) — where the kit's own pilot strategies land deep negative on the same engine.
 
 ## Layout
 
