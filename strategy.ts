@@ -164,12 +164,26 @@ export interface Params {
 // because 27 buyers flips the result negative — a cliff, not a plateau)
 // with minNetSol 3.0. Net effect on the dev window: mean +0.19 SOL, worst
 // key +0.19, max drawdown 0.9%, 41 round trips over 28 coins.
+//
+// Third tuning round (same dev window, same four failed-tx keys): the
+// buyer-breadth filter still had room — minBuyers 18 -> 21 keeps rising
+// smoothly (24 scores a touch higher still, but 27 collapses the result
+// exactly as round two warned, so 21 is taken as the centre of the safe
+// region, not its edge). The add step grows 0.15 -> 0.20 SOL (maxStake
+// unchanged, so worst-case per-coin exposure is unchanged), the scratch
+// window relaxes 20 -> 25 slots and the fade exit tightens to 1.0 SOL of
+// net outflow; together the last two convert several flat scratches into
+// small wins (wins 6-7 -> 9-13 per key). Exit parameters proper (trail,
+// hard take-profit, stop) were swept and do not bind on this window.
+// Net effect: mean +0.245 SOL, worst key +0.239, max drawdown 0.7%,
+// 40 round trips over 26 coins, and the top-3 concentration eases
+// (net excluding the top-3 coins -0.090 -> -0.067 SOL).
 export const DEFAULT_PARAMS: Params = {
   window: 75,
   minNetSol: 3.0,
   minNetFrac: 0.05,
   minBuys: 7,
-  minBuyers: 18,
+  minBuyers: 21,
   recentSlots: 25,
   minRecentNet: 0,
   minPriceUp: 0.06,
@@ -180,7 +194,7 @@ export const DEFAULT_PARAMS: Params = {
   maxRqSol: 65,
   minAge: 900,
   initialSol: 0.07,
-  addSol: 0.15,
+  addSol: 0.2,
   maxStakeSol: 0.25,
   addDelay: 15,
   addPriceStep: 0.03,
@@ -192,10 +206,10 @@ export const DEFAULT_PARAMS: Params = {
   trailArm: 0.25,
   hardTp: 2.0,
   fadeWindow: 30,
-  fadeNetSol: 1.5,
+  fadeNetSol: 1.0,
   fadeMaxUp: 0.05,
   stallSlots: 120,
-  scratchSlots: 20,
+  scratchSlots: 25,
   scratchUp: 0.02,
   maxHold: 1500,
   cooldown: 200,
